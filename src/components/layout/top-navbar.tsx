@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
-import { Menu, X, TrendingUp } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/src/config/site';
@@ -39,9 +40,14 @@ export function TopNavbar() {
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/30 transition-transform group-hover:scale-105">
-              <TrendingUp className="h-4 w-4 text-white" />
-            </div>
+            <Image
+              src="/logo-volaire.png"
+              alt="Volaire"
+              width={32}
+              height={32}
+              className="transition-transform group-hover:scale-105"
+              priority
+            />
             <span className="text-lg font-bold tracking-tight text-white">
               Volaire
             </span>
@@ -113,9 +119,12 @@ export function TopNavbar() {
             >
               <div className="mb-8 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600">
-                    <TrendingUp className="h-3.5 w-3.5 text-white" />
-                  </div>
+                  <Image
+                    src="/logo-volaire.png"
+                    alt="Volaire"
+                    width={28}
+                    height={28}
+                  />
                   <span className="font-bold text-white">Volaire</span>
                 </div>
                 <button
