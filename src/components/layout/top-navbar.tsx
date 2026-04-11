@@ -39,18 +39,17 @@ export function TopNavbar() {
       >
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <Image
-              src="/logo-volaire.png"
-              alt="Volaire"
-              width={32}
-              height={32}
-              className="transition-transform group-hover:scale-105"
-              priority
-            />
-            <span className="text-lg font-bold tracking-tight text-white">
-              Volaire
-            </span>
+          <Link href="/" className="group flex items-center">
+            <div className="rounded-xl bg-[#0A0A0F] p-1 ring-1 ring-white/10 transition-all duration-200 group-hover:ring-[#7C3AED]/60 group-hover:shadow-[0_0_16px_rgba(124,58,237,0.4)]">
+              <Image
+                src="/logo-volaire.png"
+                alt="Volaire"
+                width={36}
+                height={36}
+                className="transition-transform duration-200 group-hover:scale-105"
+                priority
+              />
+            </div>
           </Link>
 
           {/* Desktop nav links */}
@@ -118,14 +117,15 @@ export function TopNavbar() {
               className="fixed right-0 top-0 z-50 flex h-full w-72 flex-col bg-[#080f1e] px-6 py-8 shadow-2xl"
             >
               <div className="mb-8 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Image
-                    src="/logo-volaire.png"
-                    alt="Volaire"
-                    width={28}
-                    height={28}
-                  />
-                  <span className="font-bold text-white">Volaire</span>
+                <div className="flex items-center">
+                  <div className="rounded-xl bg-[#0A0A0F] p-1 ring-1 ring-white/10">
+                    <Image
+                      src="/logo-volaire.png"
+                      alt="Volaire"
+                      width={32}
+                      height={32}
+                    />
+                  </div>
                 </div>
                 <button
                   onClick={() => setMobileOpen(false)}

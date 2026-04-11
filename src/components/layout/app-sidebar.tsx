@@ -12,11 +12,12 @@ export function AppSidebar() {
   return (
     <aside className="hidden w-64 shrink-0 border-r border-white/5 bg-white/[0.02] lg:block">
       <div className="px-6 py-6">
-        <div className="flex items-center gap-3">
-          <Image src="/logo-volaire.png" alt="Volaire" width={32} height={32} priority />
-          <span className="text-xl font-semibold tracking-wide">{siteConfig.name}</span>
+        <div className="flex items-center">
+          <div className="rounded-xl bg-[#0A0A0F] p-1.5 ring-1 ring-white/10">
+            <Image src="/logo-volaire.png" alt="Volaire" width={40} height={40} priority />
+          </div>
         </div>
-        <p className="mt-1 text-sm text-muted-foreground">Crypto intelligence terminal</p>
+        <p className="mt-3 text-sm text-muted-foreground">Crypto intelligence terminal</p>
       </div>
 
       <nav className="space-y-1 px-3">
