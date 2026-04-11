@@ -33,38 +33,37 @@ export function TopNavbar() {
         className={cn(
           'fixed top-0 z-50 w-full transition-all duration-300',
           scrolled
-            ? 'border-b border-white/10 bg-[#060d1a]/90 backdrop-blur-xl shadow-lg shadow-black/20'
+            ? 'border-b border-white/10 bg-[#060d1a]/88 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.28)]'
             : 'bg-transparent'
         )}
       >
-        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Logo */}
-          <Link href="/" className="group flex items-center">
-            <div className="rounded-xl bg-[#0A0A0F] p-1 ring-1 ring-white/10 transition-all duration-200 group-hover:ring-[#7C3AED]/60 group-hover:shadow-[0_0_16px_rgba(124,58,237,0.4)]">
-              <Image
-                src="/logo-volaire.png"
-                alt="Volaire"
-                width={36}
-                height={36}
-                className="transition-transform duration-200 group-hover:scale-105"
-                priority
-              />
-            </div>
+        <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 pt-2 sm:px-6 sm:pt-2 lg:px-8">
+          <Link
+            href="/"
+            className="group flex h-[58px] w-[132px] items-center overflow-hidden"
+            aria-label="Volaire"
+          >
+            <Image
+              src="/logo-volaire.png"
+              alt="Volaire"
+              width={96}
+              height={96}
+              priority
+              className="h-[52px] w-auto origin-left scale-[2.7] translate-y-[2px] object-contain drop-shadow-[0_0_22px_rgba(124,58,237,0.34)] transition-all duration-300 group-hover:scale-[2.78] group-hover:drop-shadow-[0_0_26px_rgba(124,58,237,0.42)]"
+            />
           </Link>
 
-          {/* Desktop nav links */}
           <div className="hidden items-center gap-1 md:flex">
             {siteConfig.nav.map((item) => {
               const active = pathname === item.href;
+
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
                     'relative rounded-xl px-3.5 py-2 text-sm font-medium transition-colors',
-                    active
-                      ? 'text-white'
-                      : 'text-slate-400 hover:text-white'
+                    active ? 'text-white' : 'text-slate-400 hover:text-white'
                   )}
                 >
                   {active && (
@@ -80,25 +79,22 @@ export function TopNavbar() {
             })}
           </div>
 
-          {/* Right side */}
           <div className="flex items-center gap-3">
             <div className="hidden sm:block">
               <MarketStatusPill status={statusData?.status ?? 'unknown'} />
             </div>
 
-            {/* Mobile toggle */}
             <button
               onClick={() => setMobileOpen((v) => !v)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-400 transition-colors hover:text-white md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-slate-400 transition-all duration-200 hover:border-white/15 hover:bg-white/[0.07] hover:text-white md:hidden"
               aria-label="Menu"
             >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {mobileOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
             </button>
           </div>
         </nav>
       </header>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -109,27 +105,35 @@ export function TopNavbar() {
               className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
               onClick={() => setMobileOpen(false)}
             />
+
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
-              className="fixed right-0 top-0 z-50 flex h-full w-72 flex-col bg-[#080f1e] px-6 py-8 shadow-2xl"
+              className="fixed right-0 top-0 z-50 flex h-full w-[86vw] max-w-80 flex-col bg-[#080f1e] px-6 pb-8 pt-6 shadow-2xl"
             >
-              <div className="mb-8 flex items-center justify-between">
-                <div className="flex items-center">
-                  <div className="rounded-xl bg-[#0A0A0F] p-1 ring-1 ring-white/10">
-                    <Image
-                      src="/logo-volaire.png"
-                      alt="Volaire"
-                      width={32}
-                      height={32}
-                    />
-                  </div>
-                </div>
+              <div className="mb-8 flex items-start justify-between">
+                <Link
+                  href="/"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex h-[56px] w-[122px] items-center overflow-hidden"
+                  aria-label="Volaire"
+                >
+                  <Image
+                    src="/logo-volaire.png"
+                    alt="Volaire"
+                    width={88}
+                    height={88}
+                    priority
+                    className="h-[46px] w-auto origin-left scale-[2.5] translate-y-[2px] object-contain drop-shadow-[0_0_18px_rgba(124,58,237,0.3)]"
+                  />
+                </Link>
+
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="text-slate-500 hover:text-white"
+                  className="mt-1 text-slate-500 transition-colors hover:text-white"
+                  aria-label="Fechar menu"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -139,6 +143,7 @@ export function TopNavbar() {
                 {siteConfig.nav.map((item, i) => {
                   const active = pathname === item.href;
                   const Icon = item.icon;
+
                   return (
                     <motion.div
                       key={item.href}
@@ -149,13 +154,14 @@ export function TopNavbar() {
                       <Link
                         href={item.href}
                         className={cn(
-                          'flex items-center gap-3 rounded-xl px-4 py-3 transition-colors',
+                          'flex items-center gap-3 rounded-2xl px-4 py-3 transition-colors',
                           active
                             ? 'bg-indigo-500/20 text-indigo-300'
                             : 'text-slate-400 hover:bg-white/5 hover:text-white'
                         )}
                       >
                         <Icon className="h-4 w-4 shrink-0" />
+
                         <div>
                           <p className="text-sm font-medium">{item.label}</p>
                           <p className="text-[11px] text-slate-600">{item.description}</p>
@@ -168,7 +174,9 @@ export function TopNavbar() {
 
               <div className="border-t border-white/5 pt-4">
                 <MarketStatusPill status={statusData?.status ?? 'unknown'} />
-                <p className="mt-1 text-[11px] text-slate-700">Dados atualizados em tempo real</p>
+                <p className="mt-1 text-[11px] text-slate-700">
+                  Dados atualizados em tempo real
+                </p>
               </div>
             </motion.div>
           </>

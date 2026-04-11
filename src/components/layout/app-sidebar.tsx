@@ -11,13 +11,27 @@ export function AppSidebar() {
 
   return (
     <aside className="hidden w-64 shrink-0 border-r border-white/5 bg-white/[0.02] lg:block">
-      <div className="px-6 py-6">
+      <div className="px-6 pb-6 pt-8">
         <div className="flex items-center">
-          <div className="rounded-xl bg-[#0A0A0F] p-1.5 ring-1 ring-white/10">
-            <Image src="/logo-volaire.png" alt="Volaire" width={40} height={40} priority />
-          </div>
+          <Link
+            href="/"
+            className="group flex h-[60px] w-[132px] items-center overflow-hidden"
+            aria-label="Volaire"
+          >
+            <Image
+              src="/logo-volaire.png"
+              alt="Volaire"
+              width={96}
+              height={96}
+              priority
+              className="h-[52px] w-auto origin-left scale-[2.7] translate-y-[2px] object-contain drop-shadow-[0_0_22px_rgba(124,58,237,0.3)] transition-all duration-300 group-hover:scale-[2.78] group-hover:drop-shadow-[0_0_26px_rgba(124,58,237,0.38)]"
+            />
+          </Link>
         </div>
-        <p className="mt-3 text-sm text-muted-foreground">Crypto intelligence terminal</p>
+
+        <p className="mt-5 text-sm text-muted-foreground">
+          Crypto intelligence terminal
+        </p>
       </div>
 
       <nav className="space-y-1 px-3">
