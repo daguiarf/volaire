@@ -9,6 +9,11 @@ const inter = Inter({ subsets: ['latin'] });
 export const metadata: Metadata = {
   title: siteConfig.name,
   description: siteConfig.description,
+  icons: {
+    icon: '/logo-volaire.png',
+    shortcut: '/logo-volaire.png',
+    apple: '/logo-volaire.png',
+  },
 };
 
 export default function RootLayout({
